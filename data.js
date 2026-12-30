@@ -124,8 +124,8 @@ window.ASTRA_DATA = {
       gender: "여성",
       imageId: "9xpNP1X", imagePage: "https://imgur.com/9xpNP1X",
       personality: ["밝고 장난기 많음", "거침없고 직설적", "행동이 빠름", "말싸움을 즐김", "전투에서는 집요하고 영리함"],
-      normalAppearance: "평상시 외형의 세부 디자인은 아직 확정되지 않았다.",
-      transformedAppearance: "보라색 머리카락과 회색 눈동자. 화려한 장식보다 기동성과 실전성을 중시하는 군복·전투복 스타일이다.",
+      normalAppearance: "두 갈래 흑발+흑안.",
+      transformedAppearance: "보라색 머리카락과 회색 눈동자. 화려한 장식보다 기동성과 실전성을 중시하는 군복·전투복 스타일.",
       abilities: [
         "그림자 활용 — 그림자를 타고 적에게 빠르게 접근하거나 공격을 피한다.",
         "약화 마법 — 독과 유사한 마력 효과를 부여해 적의 움직임과 전투 효율을 떨어뜨린다.",
@@ -143,8 +143,8 @@ window.ASTRA_DATA = {
       gender: "남성",
       imageId: "ktiWpdh", imagePage: "https://imgur.com/ktiWpdh",
       personality: ["명랑하고 호쾌함", "친화력이 좋음", "행동파", "복잡한 계획에는 약함", "결정적인 순간에는 든든함"],
-      normalAppearance: "금발. 큰 체격과 강인한 인상을 지닌 전사형 이미지다.",
-      transformedAppearance: "금발에 붉은 눈동자가 두드러진다. 투우사와 황소의 이미지를 살린 전사형 변신이 어울리며, 구체적인 의상 세부는 확정되지 않았다.",
+      normalAppearance: "갈발+갈안+그을린 피부.",
+      transformedAppearance: "금발+적안+그을린 피부. 투우사와 황소의 이미지를 살린 전사형 변형 의복.",
       abilities: [
         "전열 돌파 — 강한 돌진으로 적의 진형을 무너뜨리고 아군이 진입할 틈을 만든다.",
         "고내구 전투 — 강인한 육체와 마력으로 공격을 버티며 전선을 유지한다.",
@@ -162,8 +162,8 @@ window.ASTRA_DATA = {
       gender: "남성",
       imageId: "EsYAgGK", imagePage: "https://imgur.com/EsYAgGK",
       personality: ["거친 말투", "책임감이 강함", "세심하고 관찰력이 좋음", "남을 먼저 챙김", "자기 자신을 돌보는 데 서툼"],
-      normalAppearance: "검은 머리. 불량스럽고 험악해 보이는 인상이며, 말투와 표정도 다소 거칠어 처음 보는 사람에게 오해받기 쉽다.",
-      transformedAppearance: "검은 머리는 그대로 유지하고 눈동자가 보라색으로 변한다. 한국 전통 무기에서 영감을 얻은 전투 스타일을 사용하며, 구체적인 변신 의상은 확정되지 않았다.",
+      normalAppearance: "검은 머리+회색 눈. 전형적인 양아치 상. 말투와 표정도 다소 거칠어 처음 보는 사람에게 오해받기 쉽다.",
+      transformedAppearance: "검은 머리+보라색 눈. 환도와 부채를 주로 사용하며, 의상은 검은색 두루마기.",
       abilities: [
         "정화 — 네뷸라의 오염과 저주, 불안정한 마력을 정화한다.",
         "치유 — 부상당한 아군의 상태를 회복하거나 안정시킨다.",
@@ -181,7 +181,7 @@ window.ASTRA_DATA = {
       gender: "남성",
       imageId: "OtAngcR", imagePage: "https://imgur.com/OtAngcR",
       personality: ["자기애와 자존심이 강함", "미적 감각이 뛰어남", "패션과 예술에 진심", "칭찬을 좋아함", "기준이 높고 까다로움"],
-      normalAppearance: "긴 검은 머리 사이에 은색 하이라이트가 있으며, 옅은 회색 계열의 눈동자를 지녔다. 키가 크고 날씬한 체형으로 패션과 외모 관리에 신경 쓴다.",
+      normalAppearance: "긴 흑발+은색 브릿지+회안, 키가 크고 날씬한 체형으로 패션과 외모 관리에 신경 쓰는 편.",
       transformedAppearance: "긴 은발과 황금빛 눈동자. 레이스, 베일, 프릴, 보석 장식이 풍부한 화려한 공주풍·왕족풍 디자인을 즐긴다. 왕실 제복이나 정장, 긴 망토 등 변신할 때마다 디자인을 바꾸기도 한다.",
       abilities: [
         "빛의 활 — 손동작으로 빛으로 이루어진 활과 시위를 구현한다.",
@@ -200,8 +200,8 @@ window.ASTRA_DATA = {
       gender: "남성",
       imageId: "uTf6HIL", imagePage: "https://imgur.com/uTf6HIL",
       personality: ["침착하고 우아함", "지적이고 분석적", "독립심이 강함", "기존 질서에 비판적", "신념이 강하지만 방식은 위험함"],
-      normalAppearance: "백발. 한쪽 눈은 거의 색이 없는 흰색이고 다른 한쪽 눈은 매우 짙은 검은색으로, 흑백 대비가 강하다. 차분하고 우아한 분위기다.",
-      transformedAppearance: "현재 활성화된 별자리 계약이 없는 상태. 과거 계약 당시의 변신 모습과 의상은 구체적으로 확정되지 않았다.",
+      normalAppearance: "은색 브릿지가 섞인 흑발+푸른 눈.",
+      transformedAppearance: "변신 시 백발+좌측 흑안+우측 색소 적은 백안. 주로 쌍권총 피스톨 사용.",
       abilities: [
         "다중 별자리 운용 — 과거 계약했던 여러 별자리의 능력을 기억하고 상황에 따라 선택해 사용한다.",
         "잔광 보유 — 계약 종료 뒤에도 깊게 각인된 능력의 흔적을 유지한다.",
