@@ -121,7 +121,7 @@ window.ASTRA_DATA = {
     {
       id: "yuzu", name: "Shinonome Yuzu", korean: "시노노메 유즈", code: "VENOM",
       nationality: "JAPAN", sign: "SCORPIO ♏ · 전갈자리", role: "근거리 기습 · 지속 피해",
-      gender: "원문 미기재",
+      gender: "여성",
       imageId: "9xpNP1X", imagePage: "https://imgur.com/9xpNP1X",
       personality: ["밝고 장난기 많음", "거침없고 직설적", "행동이 빠름", "말싸움을 즐김", "전투에서는 집요하고 영리함"],
       normalAppearance: "평상시 외형의 세부 디자인은 아직 확정되지 않았다.",
