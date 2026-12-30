@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1022" />
+  <meta name="description" content="ST. ASTRA ACADEMY — 별의 기록이 잠든 아카데미" />
+  <title>ST. ASTRA ACADEMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-noise" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="ST. ASTRA ACADEMY home">
+      <span class="brand-mark">✧</span>
+      <span class="brand-copy"><strong>ST. ASTRA</strong><small>ACADEMY</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#world">WORLD <i>01</i></a>
+      <a href="#characters">CHARACTERS <i>02</i></a>
+      <a href="#experience">EXPERIENCE <i>03</i></a>
+    </nav>
+    <a class="header-seal" href="#experience"><span>✦</span> AWAKENING</a>
+  </header>
+
+  <main>
+    <!-- HERO / INTRO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-moon" aria-hidden="true"><span></span></div>
+      <div class="hero-architecture" aria-hidden="true">
+        <div class="tower tower-left"><i></i><b></b></div>
+        <div class="tower tower-center"><i></i><b></b></div>
+        <div class="tower tower-right"><i></i><b></b></div>
+        <div class="academy-base"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow reveal">AN ACADEMY WRITTEN IN THE STARS</p>
+        <div class="hero-emblem reveal" aria-hidden="true"><span>✧</span><i></i></div>
+        <h1 id="heroTitle" class="reveal">ST. ASTRA<br /><em>ACADEMY</em></h1>
+        <p class="hero-subtitle reveal">별이 선택하는 순간, 새로운 기록이 시작된다.</p>
+        <p class="hero-description reveal">열두 별자리와 오래된 계약의 흔적이 잠든 곳.<br />이곳에 남겨진 기록을 따라 아카데미의 문을 열어보세요.</p>
+        <a class="ornate-button reveal" href="#world"><span>ENTER THE ARCHIVE</span><b>↘</b></a>
+      </div>
+      <div class="hero-side-note" aria-hidden="true"><span>THE CELESTIAL ARCHIVE</span><i></i><span>VOL. XII</span></div>
+      <div class="scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div>
+      <div class="hero-corner corner-tl" aria-hidden="true"></div><div class="hero-corner corner-br" aria-hidden="true"></div>
+    </section>
+
+    <!-- WORLD -->
+    <section class="section world-section" id="world">
+      <div class="section-heading reveal">
+        <p class="section-kicker">CHAPTER I · THE ARCHIVE</p>
+        <h2>WORLD <span>— 세계의 기록</span></h2>
+        <p class="section-lead">별과 인간, 그리고 그 사이에 맺어진 오래된 약속.</p>
+      </div>
+
+      <div class="world-intro reveal">
+        <div class="world-intro-seal"><span>✧</span><small>ST. ASTRA<br />ARCHIVE</small></div>
+        <div class="world-intro-copy">
+          <p class="small-cap">A TALE UNDER THE SAME SKY</p>
+          <h3>하늘에는 열두 개의 별자리가 있고,<br /><em>그 별빛을 잇는 이야기가 있다.</em></h3>
+          <p id="worldIntroText">ST. ASTRA의 세계에는 열두 별자리를 중심으로 한 마법과 계약의 체계가 존재한다. 이곳에 기록된 이야기를 따라 별의 질서와 아카데미의 비밀을 살펴보자.</p>
+        </div>
+        <div class="world-intro-number">Ⅰ</div>
+      </div>
+
+      <div class="world-topics" id="worldTopics">
+        <!-- Rendered from data.js -->
+      </div>
+
+      <div class="zodiac-heading reveal">
+        <div><p class="small-cap">THE TWELVE CONSTELLATIONS</p><h3>열두 별자리</h3></div>
+        <p>별자리의 이름을 선택하면<br />각 별자리에 관한 기록을 확인할 수 있습니다.</p>
+      </div>
+      <div class="zodiac-grid" id="zodiacGrid" aria-label="열두 별자리 목록"></div>
+      <div class="zodiac-detail" id="zodiacDetail" aria-live="polite">
+        <span class="detail-star">✦</span><p>별자리를 선택해 기록을 펼쳐보세요.</p>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="section characters-section" id="characters">
+      <div class="section-heading reveal">
+        <p class="section-kicker">CHAPTER II · THE PEOPLE</p>
+        <h2>CHARACTERS <span>— 인물 도감</span></h2>
+        <p class="section-lead">아카데미의 기록에 이름을 남긴 다섯 사람.</p>
+      </div>
+      <div class="character-intro reveal">
+        <span class="character-intro-rule"></span>
+        <p>기록실에 보존된 인물 자료를 열람할 수 있습니다.<br /><em>각 인물의 이름을 선택해 상세 페이지를 확인하세요.</em></p>
+        <span class="character-intro-rule"></span>
+      </div>
+      <div class="character-grid" id="characterGrid"></div>
+      <p class="character-footnote reveal">PERSONNEL RECORDS · ST. ASTRA ACADEMY</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience-section" id="experience">
+      <div class="section-heading reveal">
+        <p class="section-kicker">CHAPTER III · YOUR DESTINY</p>
+        <h2>EXPERIENCE <span>— 별의 각성</span></h2>
+        <p class="section-lead">아직 이름 붙지 않은 별빛이 당신을 기다리고 있습니다.</p>
+        <p class="experience-disclaimer">각성 능력은 재미를 위한 팬 체험용 랜덤 콘텐츠이며, 공식 세계관의 고정 설정과는 별개입니다.</p>
+      </div>
+
+      <div class="experience-shell reveal">
+        <div class="experience-topline"><span>ASTRAL REGISTRATION OFFICE</span><span>NO. 012</span></div>
+        <div class="experience-content" id="experienceContent">
+          <div class="experience-step" id="stepIntro">
+            <div class="step-number">01 <i>— REGISTRATION</i></div>
+            <h3>당신의 이름을<br /><em>기록해 주세요.</em></h3>
+            <p class="step-copy">각성이 끝나면 당신만의 별자리와 능력이 기록된<br />아카데미 학생증이 발급됩니다.</p>
+            <div class="registration-form">
+              <label for="studentName">NAME <span>이름</span></label>
+              <input id="studentName" type="text" maxlength="18" placeholder="이름을 입력하세요" autocomplete="name" />
+              <label class="upload-label" for="studentPortrait">PORTRAIT <span>프로필 이미지 (선택)</span></label>
+              <label class="upload-box" for="studentPortrait"><span class="upload-icon">＋</span><span id="uploadText">이미지를 선택해 주세요</span><small>JPG · PNG · WEBP</small></label>
+              <input id="studentPortrait" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <button class="ornate-button solid" id="beginAwakening"><span>BEGIN REGISTRATION</span><b>→</b></button>
+              <p class="privacy-note">이미지는 이 브라우저 안에서만 사용되며 서버로 전송되지 않습니다.</p>
+            </div>
+          </div>
+
+          <div class="experience-step hidden" id="stepMeteorite">
+            <div class="step-number">02 <i>— THE METEORITE</i></div>
+            <h3>잠든 별을<br /><em>깨워보세요.</em></h3>
+            <p class="step-copy">화면 중앙의 운석을 여러 번 눌러보세요.<br />안쪽에 잠든 빛이 깨어날지도 모릅니다.</p>
+            <button class="meteorite-button" id="meteoriteButton" aria-label="운석을 두드려 별을 깨우기">
+              <span class="meteorite-aura"></span><span class="meteorite-stone"><i></i><b></b><em></em></span><span class="meteorite-spark">✦</span>
+            </button>
+            <p class="tap-count" id="tapCount">TAP THE METEORITE · 0 / 5</p>
+            <p class="meteorite-hint" id="meteoriteHint">별빛이 희미하게 반응합니다.</p>
+          </div>
+
+          <div class="experience-step hidden" id="stepReveal">
+            <div class="step-number">03 <i>— YOUR CONSTELLATION</i></div>
+            <div class="reveal-burst" aria-hidden="true"><span>✦</span></div>
+            <p class="small-cap">THE STARS HAVE CHOSEN</p>
+            <h3>당신의 별자리는<br /><em id="revealedZodiac">—</em></h3>
+            <div class="revealed-symbol" id="revealedSymbol">✧</div>
+            <div class="ability-plaque"><small>AWAKENED ABILITY · RANDOM ASSIGNMENT</small><span class="ability-type" id="revealedAbilityType">체험용 능력 분류</span><strong id="revealedAbility">능력 정보 준비 중</strong><p id="abilityDescription">별자리의 후보 능력 중 하나가 무작위로 배정됩니다.</p><em class="experience-only-note">이 능력은 팬 체험용 콘텐츠이며 공식 세계관 설정이 아닙니다.</em></div>
+            <button class="ornate-button solid" id="toStudentCard"><span>ISSUE MY STUDENT ID</span><b>→</b></button>
+          </div>
+
+          <div class="experience-step hidden" id="stepCard">
+            <div class="step-number">04 <i>— STUDENT IDENTIFICATION</i></div>
+            <h3>아카데미의 새로운<br /><em>일원이 되었습니다.</em></h3>
+            <p class="step-copy">당신의 각성 기록이 학생증에 보존되었습니다.</p>
+            <div class="student-card-preview" id="studentCardPreview">
+              <div class="id-card-top"><span>✧ ST. ASTRA ACADEMY</span><span>STUDENT ID</span></div>
+              <div class="id-card-main">
+                <div class="id-portrait" id="cardPortrait"><span>✧</span></div>
+                <div class="id-information"><small>STUDENT NAME</small><strong id="cardName">—</strong><small>CONSTELLATION</small><strong id="cardZodiac">—</strong><small>AWAKENED ABILITY</small><strong id="cardAbility">—</strong><span class="id-ability-class" id="cardAbilityClass">EXPERIENCE ABILITY</span></div>
+              </div>
+              <div class="id-card-bottom"><span id="cardNumber">AST-000000</span><span>✦ ✧ ✦</span></div>
+              <div class="id-watermark">✧</div>
+            </div>
+            <div class="card-actions"><button class="ornate-button solid" id="downloadCard"><span>DOWNLOAD PNG</span><b>↓</b></button><button class="text-button" id="restartExperience">↻ 다시 각성하기</button></div>
+            <p class="privacy-note">학생증은 PNG 이미지로 저장됩니다.</p>
+          </div>
+        </div>
+        <div class="experience-bottomline"><span>✧ THE CELESTIAL ARCHIVE ✧</span><span>END OF RECORD</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-emblem">✧</div>
+    <p class="footer-title">ST. ASTRA <em>ACADEMY</em></p>
+    <p class="footer-caption">THE STARS REMEMBER YOUR NAME.</p>
+    <div class="footer-nav"><a href="#world">WORLD</a><span>✦</span><a href="#characters">CHARACTERS</a><span>✦</span><a href="#experience">EXPERIENCE</a></div>
+    <small>© ST. ASTRA ACADEMY · ALL RECORDS PRESERVED</small>
+    <a class="back-to-top" href="#top" aria-label="맨 위로">↑</a>
+  </footer>
+
+  <div class="modal" id="characterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal-backdrop" id="modalBackdrop" aria-label="닫기"></button>
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      <div class="modal-portrait" id="modalPortrait"><span>✧</span></div>
+      <div class="modal-copy">
+        <p class="small-cap" id="modalCode">PERSONNEL FILE</p>
+        <h3 id="modalName">—</h3>
+        <p class="modal-alias" id="modalAlias">—</p>
+        <div class="modal-divider"></div>
+        <div class="profile-details" id="modalDetails"></div>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
