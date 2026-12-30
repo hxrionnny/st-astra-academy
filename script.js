@@ -179,8 +179,8 @@
     const sections = [
       { label: "성별", value: character.gender ? [character.gender] : [] , kind: "chips" },
       { label: "성격 키워드", value: character.personality || [], kind: "chips" },
-      { label: "외형 · 변신 전", value: character.normalAppearance ? [character.normalAppearance] : [], kind: "text" },
-      { label: "변신 후 모습", value: character.transformedAppearance ? [character.transformedAppearance] : [], kind: "text" },
+      { label: "평상시 외형 · 변신 전", value: character.normalAppearance ? [character.normalAppearance] : [], kind: "text" },
+      { label: "변신 후 외형", value: character.transformedAppearance ? [character.transformedAppearance] : [], kind: "text" },
       { label: "능력", value: character.abilities || [], kind: "list" },
       { label: "계약 동물", value: character.contractAnimal ? [character.contractAnimal] : [], kind: "text" }
     ];
