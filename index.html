@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=student-card-01" />
 </head>
 <body>
   <div class="site-noise" aria-hidden="true"></div>
@@ -146,7 +146,7 @@
             <p class="small-cap">THE STARS HAVE CHOSEN</p>
             <h3>당신의 별자리는<br /><em id="revealedZodiac">—</em></h3>
             <div class="revealed-symbol" id="revealedSymbol">✧</div>
-            <div class="ability-plaque"><small>AWAKENED ABILITY · RANDOM ASSIGNMENT</small><span class="ability-type" id="revealedAbilityType">체험용 능력 분류</span><strong id="revealedAbility">능력 정보 준비 중</strong><p id="abilityDescription">별자리의 후보 능력 중 하나가 무작위로 배정됩니다.</p><em class="experience-only-note">이 능력은 팬 체험용 콘텐츠이며 공식 세계관 설정이 아닙니다.</em></div>
+            <div class="ability-plaque"><small>YOUR AWAKENED SPELL</small><strong id="revealedAbility">능력 정보 준비 중</strong><p id="abilityDescription">별자리의 후보 능력 중 하나가 무작위로 배정됩니다.</p><em class="experience-only-note">이 능력은 팬 체험용 콘텐츠이며 공식 세계관 설정이 아닙니다.</em></div>
             <button class="ornate-button solid" id="toStudentCard"><span>ISSUE MY STUDENT ID</span><b>→</b></button>
           </div>
 
@@ -155,13 +155,40 @@
             <h3>아카데미의 새로운<br /><em>일원이 되었습니다.</em></h3>
             <p class="step-copy">당신의 각성 기록이 학생증에 보존되었습니다.</p>
             <div class="student-card-preview" id="studentCardPreview">
-              <div class="id-card-top"><span>✧ ST. ASTRA ACADEMY</span><span>STUDENT ID</span></div>
+              <div class="id-card-frame" aria-hidden="true"></div>
+              <div class="id-card-vertical" aria-hidden="true">THE CELESTIAL ARCHIVE · ST. ASTRA</div>
+              <header class="id-card-header">
+                <div class="id-academy-seal"><span>✦</span><b>SA</b></div>
+                <div class="id-school-lockup"><strong>SAINT ASTRA ACADEMY</strong><small>CELESTIAL RECORDS OFFICE</small></div>
+                <div class="id-card-stamp"><span>✧</span><small>PERSONAL<br />ARCHIVE</small></div>
+              </header>
+              <div class="id-card-rule"><span>✦</span></div>
               <div class="id-card-main">
-                <div class="id-portrait" id="cardPortrait"><span>✧</span></div>
-                <div class="id-information"><small>STUDENT NAME</small><strong id="cardName">—</strong><small>CONSTELLATION</small><strong id="cardZodiac">—</strong><small>AWAKENED ABILITY</small><strong id="cardAbility">—</strong><span class="id-ability-class" id="cardAbilityClass">EXPERIENCE ABILITY</span></div>
+                <div class="id-portrait-column">
+                  <div class="id-portrait" id="cardPortrait"><span>✧</span></div>
+                  <small>REGISTERED STUDENT</small>
+                </div>
+                <div class="id-information">
+                  <small>REGISTERED NAME</small>
+                  <strong class="id-student-name" id="cardName">—</strong>
+                  <div class="id-info-rule"></div>
+                  <small>CONSTELLATION</small>
+                  <strong class="id-card-zodiac" id="cardZodiac">—</strong>
+                  <div class="id-constellation-mark" id="cardZodiacMark">✧</div>
+                  <small class="id-record-label">RECORD STATUS</small>
+                  <strong class="id-record-status">NEWLY AWAKENED</strong>
+                </div>
               </div>
-              <div class="id-card-bottom"><span id="cardNumber">AST-000000</span><span>✦ ✧ ✦</span></div>
-              <div class="id-watermark">✧</div>
+              <section class="id-spell-panel">
+                <div class="id-spell-heading"><small>AWAKENED SPELL</small><span>PERSONAL STAR RECORD</span></div>
+                <strong id="cardAbility">—</strong>
+                <p id="cardAbilityDescription">각성한 별빛이 이곳에 기록됩니다.</p>
+              </section>
+              <footer class="id-card-bottom">
+                <div><small>ACADEMY RECORD NO.</small><strong id="cardNumber">AST-000000</strong></div>
+                <span class="id-card-motto">THE STARS REMEMBER YOUR NAME</span>
+              </footer>
+              <div class="id-card-watermark" id="cardWatermark" aria-hidden="true">✧</div>
             </div>
             <div class="card-actions"><button class="ornate-button solid" id="downloadCard"><span>DOWNLOAD PNG</span><b>↓</b></button><button class="text-button" id="restartExperience">↻ 다시 각성하기</button></div>
             <p class="privacy-note">학생증은 PNG 이미지로 저장됩니다.</p>
@@ -191,13 +218,13 @@
         <h3 id="modalName">—</h3>
         <p class="modal-alias" id="modalAlias">—</p>
         <div class="modal-divider"></div>
-        <div class="profile-details" id="modalDetails" aria-live="polite"></div>
+        <div class="profile-details" id="modalDetails"></div>
         <div class="modal-meta" id="modalMeta"></div>
       </div>
     </div>
   </div>
 
-  <script src="./data.js?v=5"></script>
-  <script src="./script.js?v=5"></script>
+  <script src="data.js?v=student-card-01"></script>
+  <script src="script.js?v=student-card-01"></script>
 </body>
 </html>

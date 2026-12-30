@@ -205,3 +205,165 @@ button { color: inherit; }
   .profile-ability-list li { font-size: 10px; }
   .character-card-keywords { font-size: 9px; }
 }
+
+/* EXPERIENCE RESULT — redesigned celestial archive student record */
+.ability-plaque {
+  position: relative;
+  max-width: 430px;
+  padding: 23px 25px 21px;
+  border: 1px solid rgba(198,170,114,.48);
+  background:
+    radial-gradient(circle at 92% 10%, rgba(198,170,114,.15), transparent 34%),
+    linear-gradient(135deg, rgba(23,35,63,.88), rgba(5,11,27,.8));
+  box-shadow: inset 0 0 25px rgba(198,170,114,.045), 0 14px 34px rgba(0,0,0,.12);
+}
+.ability-plaque::before,
+.ability-plaque::after { content: "✧"; position: absolute; color: rgba(226,208,166,.62); font: 15px var(--serif); }
+.ability-plaque::before { top: 9px; left: 12px; }
+.ability-plaque::after { right: 12px; bottom: 7px; }
+.ability-plaque small { letter-spacing: .22em; }
+.ability-plaque strong { margin: 14px 0 8px; font-size: 23px; letter-spacing: .02em; }
+.ability-plaque p { font-size: 12px; line-height: 1.95; word-break: keep-all; }
+.ability-type, .id-ability-class { display: none !important; }
+
+.student-card-preview {
+  isolation: isolate;
+  width: min(100%, 470px);
+  min-height: 615px;
+  margin: 34px auto 27px;
+  padding: 26px 25px 24px 43px;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid rgba(221,196,143,.92);
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse at 79% 32%, rgba(194,165,104,.18), transparent 35%),
+    radial-gradient(ellipse at 22% 88%, rgba(81,106,151,.16), transparent 42%),
+    linear-gradient(145deg, #1c2a49 0%, #111b36 48%, #091126 100%);
+  box-shadow: 0 24px 65px rgba(0,0,0,.34), 0 0 35px rgba(198,170,114,.08);
+}
+.student-card-preview::before,
+.student-card-preview::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.student-card-preview::before { inset: 8px; border: 1px solid rgba(225,202,153,.48); }
+.student-card-preview::after {
+  inset: 15px;
+  border: 1px solid rgba(225,202,153,.16);
+  background-image: radial-gradient(rgba(226,208,166,.18) .7px, transparent .7px);
+  background-size: 18px 18px;
+  opacity: .23;
+}
+.id-card-frame { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.id-card-frame::before,
+.id-card-frame::after { content: "✦"; position: absolute; color: rgba(231,211,165,.78); font: 14px var(--serif); }
+.id-card-frame::before { left: 17px; top: 17px; }
+.id-card-frame::after { right: 17px; bottom: 17px; }
+.id-card-vertical {
+  position: absolute;
+  left: 13px;
+  top: 145px;
+  bottom: 142px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: rgba(226,208,166,.53);
+  font: 8px var(--serif);
+  letter-spacing: .23em;
+  pointer-events: none;
+}
+.id-card-header { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; min-height: 56px; }
+.id-academy-seal {
+  width: 48px; height: 48px; flex: 0 0 48px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1px solid rgba(226,208,166,.8); border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgba(226,208,166,.08), 0 0 18px rgba(198,170,114,.08);
+  color: #ead9b1;
+}
+.id-academy-seal span { font: 16px var(--serif); line-height: 1; }
+.id-academy-seal b { margin-top: 2px; font: 700 9px var(--serif); letter-spacing: .12em; }
+.id-school-lockup { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.id-school-lockup strong { color: #f0e4c5; font: 600 14px var(--serif); letter-spacing: .11em; white-space: nowrap; }
+.id-school-lockup small { color: rgba(226,208,166,.66); font: 8px var(--serif); letter-spacing: .18em; }
+.id-card-stamp {
+  width: 54px; height: 54px; margin-left: auto; flex: 0 0 54px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 1px solid rgba(226,208,166,.46); border-radius: 50%;
+  color: rgba(239,222,184,.84); transform: rotate(8deg);
+}
+.id-card-stamp span { font: 19px var(--serif); line-height: 1; }
+.id-card-stamp small { text-align: center; font: 6px/1.25 var(--serif); letter-spacing: .08em; }
+.id-card-rule { position: relative; height: 1px; margin: 18px 0 20px; background: linear-gradient(90deg, transparent, rgba(211,184,128,.7) 8%, rgba(211,184,128,.7) 92%, transparent); }
+.id-card-rule span { position: absolute; left: 50%; top: 50%; padding: 0 8px; background: #15213d; color: #d8bf88; font: 12px var(--serif); transform: translate(-50%,-50%); }
+.id-card-main { position: relative; z-index: 1; display: grid; grid-template-columns: 142px minmax(0,1fr); gap: 19px; padding: 0; }
+.id-portrait-column { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.id-portrait {
+  width: 142px; height: 175px; flex: 0 0 auto; position: relative;
+  display: grid; place-items: center; overflow: hidden;
+  border: 1px solid #d5bd8a; outline: 1px solid rgba(213,189,138,.35); outline-offset: 4px;
+  background: linear-gradient(145deg, rgba(230,218,190,.12), rgba(5,12,29,.8));
+  color: #e2d0a6; font: 36px var(--serif);
+}
+.id-portrait::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(255,244,214,.4); pointer-events: none; }
+.id-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.id-portrait-column > small { color: rgba(226,208,166,.6); font: 7px var(--serif); letter-spacing: .13em; }
+.id-information { min-width: 0; min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 5px; padding-top: 5px; }
+.id-information > small { margin: 0; color: #c6aa72; font: 8px var(--serif); letter-spacing: .17em; }
+.id-information .id-student-name { max-width: 100%; color: #f3ead7; font: 600 19px/1.45 var(--korean); overflow-wrap: anywhere; }
+.id-info-rule { width: 100%; height: 1px; margin: 5px 0 6px; background: rgba(198,170,114,.28); }
+.id-information .id-card-zodiac { max-width: 100%; color: #f2e3bd; font: 600 14px/1.35 var(--serif); overflow-wrap: anywhere; }
+.id-constellation-mark { align-self: flex-end; margin-top: -35px; color: rgba(226,208,166,.16); font: 66px/1 var(--serif); pointer-events: none; }
+.id-information .id-record-label { margin-top: auto; }
+.id-information .id-record-status { color: rgba(236,222,190,.82); font: 8px var(--serif); letter-spacing: .1em; }
+.id-spell-panel {
+  position: relative; z-index: 1;
+  margin-top: 24px; padding: 15px 17px 17px;
+  border: 1px solid rgba(211,184,128,.56);
+  background: linear-gradient(125deg, rgba(5,12,27,.78), rgba(23,35,61,.68));
+  box-shadow: inset 0 0 0 4px rgba(211,184,128,.045);
+}
+.id-spell-panel::before,
+.id-spell-panel::after { content: "✧"; position: absolute; color: rgba(226,208,166,.54); font: 11px var(--serif); }
+.id-spell-panel::before { left: 7px; top: 7px; }
+.id-spell-panel::after { right: 7px; bottom: 6px; }
+.id-spell-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding-bottom: 9px; border-bottom: 1px solid rgba(198,170,114,.2); }
+.id-spell-heading small { color: #d8bf88; font: 9px var(--serif); letter-spacing: .18em; }
+.id-spell-heading span { color: rgba(226,208,166,.42); font: 6px var(--serif); letter-spacing: .12em; }
+.id-spell-panel > strong { display: block; margin: 12px 0 6px; color: #f5e8c9; font: 600 18px var(--korean); }
+.id-spell-panel > p { margin: 0; color: rgba(238,232,218,.72); font-size: 9px; line-height: 1.75; word-break: keep-all; }
+.id-card-bottom {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+  margin-top: 19px; padding-top: 12px; border-top: 1px solid rgba(198,170,114,.35);
+}
+.id-card-bottom > div { display: flex; flex-direction: column; gap: 4px; }
+.id-card-bottom small { color: #c6aa72; font: 7px var(--serif); letter-spacing: .14em; }
+.id-card-bottom strong { color: #f2ead6; font: 600 15px var(--serif); letter-spacing: .1em; }
+.id-card-motto { color: rgba(226,208,166,.55); font: 7px var(--serif); letter-spacing: .1em; text-align: right; }
+.id-card-watermark { position: absolute; right: -9px; bottom: 38px; z-index: 0; color: rgba(198,170,114,.055); font: 180px/1 var(--serif); pointer-events: none; }
+
+@media (max-width: 620px) {
+  .student-card-preview { min-height: 0; padding: 22px 17px 19px 32px; }
+  .id-card-header { gap: 8px; }
+  .id-academy-seal { width: 41px; height: 41px; flex-basis: 41px; }
+  .id-school-lockup strong { font-size: 10px; letter-spacing: .08em; }
+  .id-school-lockup small { font-size: 6px; letter-spacing: .12em; }
+  .id-card-stamp { width: 43px; height: 43px; flex-basis: 43px; }
+  .id-card-rule { margin: 15px 0 17px; }
+  .id-card-main { grid-template-columns: minmax(102px, 39%) minmax(0,1fr); gap: 13px; }
+  .id-portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .id-information { min-height: 0; }
+  .id-information .id-student-name { font-size: 15px; }
+  .id-information .id-card-zodiac { font-size: 12px; }
+  .id-constellation-mark { font-size: 48px; margin-top: -28px; }
+  .id-information .id-record-label { margin-top: 5px; }
+  .id-spell-panel { margin-top: 19px; padding: 13px 13px 15px; }
+  .id-spell-heading small { font-size: 8px; }
+  .id-spell-heading span { font-size: 5px; }
+  .id-spell-panel > strong { font-size: 16px; }
+  .id-card-bottom { margin-top: 15px; }
+  .id-card-motto { font-size: 6px; }
+}

@@ -179,8 +179,8 @@
     const sections = [
       { label: "성별", value: character.gender ? [character.gender] : [] , kind: "chips" },
       { label: "성격 키워드", value: character.personality || [], kind: "chips" },
-      { label: "평상시 외형 · 변신 전", value: character.normalAppearance ? [character.normalAppearance] : [], kind: "text" },
-      { label: "변신 후 외형", value: character.transformedAppearance ? [character.transformedAppearance] : [], kind: "text" },
+      { label: "외형 · 변신 전", value: character.normalAppearance ? [character.normalAppearance] : [], kind: "text" },
+      { label: "변신 후 모습", value: character.transformedAppearance ? [character.transformedAppearance] : [], kind: "text" },
       { label: "능력", value: character.abilities || [], kind: "list" },
       { label: "계약 동물", value: character.contractAnimal ? [character.contractAnimal] : [], kind: "text" }
     ];
@@ -331,7 +331,6 @@
     state.ability = ability;
     $("#revealedZodiac").textContent = `${zodiac.name} · ${zodiac.korean}`;
     $("#revealedSymbol").textContent = zodiac.symbol;
-    $("#revealedAbilityType").textContent = ability?.type || "분류 미등록";
     $("#revealedAbility").textContent = ability?.name || "능력 정보 준비 중";
     $("#abilityDescription").textContent = ability?.description || "이 별자리의 체험용 능력 후보가 아직 등록되지 않았습니다.";
     showStep("stepReveal");
@@ -342,8 +341,10 @@
     $("#cardName").textContent = state.name;
     $("#cardZodiac").textContent = `${state.zodiac?.name || "—"} / ${state.zodiac?.korean || "—"}`;
     $("#cardAbility").textContent = state.ability?.name || "RECORD PENDING";
-    $("#cardAbilityClass").textContent = state.ability?.type || "EXPERIENCE ABILITY";
+    $("#cardAbilityDescription").textContent = state.ability?.description || "별빛이 새겨진 각성 기록입니다.";
     $("#cardNumber").textContent = state.studentNumber;
+    $("#cardZodiacMark").textContent = state.zodiac?.symbol || "✧";
+    $("#cardWatermark").textContent = state.zodiac?.symbol || "✧";
     const cardPortrait = $("#cardPortrait");
     cardPortrait.innerHTML = state.portraitData ? `<img src="${state.portraitData}" alt="student portrait" />` : "<span>✧</span>";
     showStep("stepCard");
@@ -386,6 +387,41 @@
     const sy = (image.height - sh) / 2;
     context.drawImage(image, sx, sy, sw, sh, x, y, width, height);
   }
+  function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let line = "";
+    for (const word of words) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (context.measureText(candidate).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) lines.push(line);
+    const visible = lines.slice(0, maxLines);
+    if (lines.length > maxLines && visible.length) {
+      let last = visible[visible.length - 1];
+      while (context.measureText(`${last}…`).width > maxWidth && last.length > 1) last = last.slice(0, -1);
+      visible[visible.length - 1] = `${last}…`;
+    }
+    visible.forEach((item, index) => context.fillText(item, x, y + index * lineHeight));
+    return visible.length;
+  }
+
+  function drawStar(context, x, y, radius, color) {
+    context.save();
+    context.fillStyle = color;
+    context.shadowColor = color;
+    context.shadowBlur = radius * 3;
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+  }
+
   function downloadStudentCard() {
     const output = document.createElement("canvas");
     output.width = 900;
@@ -393,101 +429,141 @@
     const c = output.getContext("2d");
     if (!c) return;
 
+    // Deep celestial vellum, layered like an academy archive document.
     const bg = c.createLinearGradient(0, 0, 900, 1260);
-    bg.addColorStop(0, "#111a36");
-    bg.addColorStop(0.56, "#182344");
-    bg.addColorStop(1, "#090f23");
+    bg.addColorStop(0, "#172443");
+    bg.addColorStop(.48, "#101a35");
+    bg.addColorStop(1, "#080f22");
     c.fillStyle = bg;
     c.fillRect(0, 0, 900, 1260);
 
-    // Soft celestial glow
-    const glow = c.createRadialGradient(690, 390, 20, 690, 390, 550);
-    glow.addColorStop(0, "rgba(194,165,104,.22)");
-    glow.addColorStop(1, "rgba(194,165,104,0)");
+    const glow = c.createRadialGradient(720, 330, 10, 720, 330, 560);
+    glow.addColorStop(0, "rgba(205,177,118,.2)");
+    glow.addColorStop(1, "rgba(205,177,118,0)");
     c.fillStyle = glow;
     c.fillRect(0, 0, 900, 1260);
 
-    // Double antique-gold frame
-    c.strokeStyle = "#b99d68";
-    c.lineWidth = 4;
-    roundedRect(c, 30, 30, 840, 1200, 20); c.stroke();
-    c.strokeStyle = "rgba(224,204,157,.5)";
-    c.lineWidth = 1.5;
-    roundedRect(c, 47, 47, 806, 1166, 14); c.stroke();
+    // Fine star specks and orbital rings.
+    [[90,230,2],[820,225,2],[760,655,2],[170,1010,2],[735,1080,2],[815,980,1.5],[560,220,1.5],[250,650,1.5]].forEach(([x,y,r]) => drawStar(c,x,y,r,"rgba(231,211,165,.7)"));
+    c.strokeStyle = "rgba(206,179,121,.12)";
+    c.lineWidth = 1;
+    c.beginPath(); c.arc(720, 430, 205, -1.7, 1.2); c.stroke();
+    c.beginPath(); c.arc(720, 430, 225, -1.7, 1.2); c.stroke();
 
-    c.textAlign = "center";
-    c.fillStyle = "#e5d2a5";
-    c.font = "600 31px Georgia, serif";
-    c.fillText("✧  ST. ASTRA ACADEMY  ✧", 450, 112);
-    c.fillStyle = "rgba(229,210,165,.68)";
-    c.font = "18px Georgia, serif";
-    c.fillText("STUDENT IDENTIFICATION", 450, 151);
-    c.strokeStyle = "rgba(185,157,104,.7)";
-    c.beginPath(); c.moveTo(110, 185); c.lineTo(790, 185); c.stroke();
+    // Outer ornamental frame and clipped-looking corner accents.
+    c.strokeStyle = "#c6aa72"; c.lineWidth = 3;
+    roundedRect(c, 28, 28, 844, 1204, 22); c.stroke();
+    c.strokeStyle = "rgba(231,211,165,.46)"; c.lineWidth = 1;
+    roundedRect(c, 43, 43, 814, 1174, 17); c.stroke();
+    c.strokeStyle = "rgba(198,170,114,.75)"; c.lineWidth = 3;
+    [[62,62,1,1],[838,62,-1,1],[62,1198,1,-1],[838,1198,-1,-1]].forEach(([x,y,sx,sy]) => {
+      c.beginPath(); c.moveTo(x, y + 36 * sy); c.lineTo(x, y); c.lineTo(x + 36 * sx, y); c.stroke();
+    });
 
-    // Portrait frame
-    const px = 100, py = 260, pw = 310, ph = 440;
-    c.fillStyle = "#d7c39a";
-    c.fillRect(px - 7, py - 7, pw + 14, ph + 14);
-    c.fillStyle = "#0d142b";
-    c.fillRect(px, py, pw, ph);
+    // Left archive ribbon.
+    c.fillStyle = "rgba(198,170,114,.09)";
+    c.fillRect(62, 230, 24, 790);
+    c.save();
+    c.translate(78, 625); c.rotate(-Math.PI / 2);
+    c.textAlign = "center"; c.fillStyle = "rgba(226,208,166,.72)";
+    c.font = "16px Georgia, serif"; c.fillText("THE CELESTIAL ARCHIVE  ·  ST. ASTRA", 0, 0);
+    c.restore();
+
+    // Academy seal and masthead.
+    c.beginPath(); c.arc(155, 130, 47, 0, Math.PI * 2);
+    c.strokeStyle = "rgba(215,190,137,.86)"; c.lineWidth = 2; c.stroke();
+    c.beginPath(); c.arc(155, 130, 38, 0, Math.PI * 2);
+    c.strokeStyle = "rgba(215,190,137,.42)"; c.lineWidth = 1; c.stroke();
+    c.textAlign = "center"; c.fillStyle = "#ead9b1";
+    c.font = "34px Georgia, serif"; c.fillText("✦", 155, 125);
+    c.font = "bold 14px Georgia, serif"; c.fillText("SA", 155, 151);
+
+    c.textAlign = "left"; c.fillStyle = "#ead9b1";
+    c.font = "600 31px Georgia, serif"; c.fillText("SAINT ASTRA ACADEMY", 225, 121);
+    c.fillStyle = "rgba(226,208,166,.68)"; c.font = "17px Georgia, serif";
+    c.fillText("CELESTIAL RECORDS OFFICE", 227, 155);
+
+    c.textAlign = "center"; c.strokeStyle = "rgba(215,190,137,.62)";
+    c.beginPath(); c.arc(754, 128, 43, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = "#d8c394"; c.font = "29px Georgia, serif"; c.fillText("✧", 754, 124);
+    c.font = "11px Georgia, serif"; c.fillText("PERSONAL", 754, 145);
+    c.fillText("ARCHIVE", 754, 159);
+
+    c.strokeStyle = "rgba(198,170,114,.62)"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(112, 205); c.lineTo(810, 205); c.stroke();
+    c.textAlign = "center"; c.fillStyle = "#d8c394"; c.font = "18px Georgia, serif"; c.fillText("✦", 461, 212);
+
+    // Portrait plate.
+    const px = 118, py = 270, pw = 292, ph = 365;
+    c.fillStyle = "#cfb783"; roundedRect(c, px - 8, py - 8, pw + 16, ph + 16, 7); c.fill();
+    c.fillStyle = "#0b142b"; roundedRect(c, px, py, pw, ph, 4); c.fill();
     if (state.portraitImage) {
-      c.save();
-      c.beginPath(); c.rect(px, py, pw, ph); c.clip();
-      drawImageCover(c, state.portraitImage, px, py, pw, ph);
-      c.restore();
+      c.save(); roundedRect(c, px, py, pw, ph, 4); c.clip();
+      drawImageCover(c, state.portraitImage, px, py, pw, ph); c.restore();
     } else {
-      c.textAlign = "center"; c.fillStyle = "#d2bd8c";
-      c.font = "120px Georgia, serif"; c.fillText("✧", px + pw / 2, py + ph / 2 + 40);
+      c.textAlign = "center"; c.fillStyle = "#d2bd8c"; c.font = "130px Georgia, serif";
+      c.fillText("✧", px + pw / 2, py + ph / 2 + 42);
     }
+    c.strokeStyle = "rgba(255,244,214,.54)"; c.lineWidth = 1;
+    roundedRect(c, px + 9, py + 9, pw - 18, ph - 18, 2); c.stroke();
+    c.textAlign = "center"; c.fillStyle = "rgba(238,224,190,.82)";
+    c.font = "14px Georgia, serif"; c.fillText("REGISTERED STUDENT", px + pw/2, 666);
 
-    // Profile information
-    const ix = 470;
-    c.textAlign = "left";
-    c.fillStyle = "#bda879";
-    c.font = "20px Georgia, serif";
-    c.fillText("STUDENT NAME", ix, 300);
-    c.fillStyle = "#f2ead6";
-    c.font = "600 38px 'Noto Serif KR', Georgia, serif";
-    c.fillText(state.name.slice(0, 13), ix, 355);
+    // Personal information.
+    const ix = 455;
+    c.textAlign = "left"; c.fillStyle = "#c6aa72"; c.font = "17px Georgia, serif";
+    c.fillText("REGISTERED NAME", ix, 294);
+    c.fillStyle = "#f2ead6"; c.font = "600 37px 'Noto Serif KR', Georgia, serif";
+    c.fillText(state.name || "—", ix, 350, 355);
+    c.strokeStyle = "rgba(198,170,114,.34)"; c.beginPath(); c.moveTo(ix, 385); c.lineTo(790, 385); c.stroke();
 
-    c.fillStyle = "#bda879"; c.font = "20px Georgia, serif";
-    c.fillText("CONSTELLATION", ix, 450);
-    c.fillStyle = "#f2ead6"; c.font = "600 33px Georgia, serif";
-    c.fillText(state.zodiac?.name || "—", ix, 500);
-    c.font = "24px 'Noto Serif KR', Georgia, serif";
-    c.fillText(state.zodiac?.korean || "—", ix, 540);
+    c.fillStyle = "#c6aa72"; c.font = "17px Georgia, serif"; c.fillText("CONSTELLATION", ix, 438);
+    c.fillStyle = "#f2ead6"; c.font = "600 29px Georgia, serif";
+    c.fillText(state.zodiac?.name || "—", ix, 482, 300);
+    c.font = "23px 'Noto Serif KR', Georgia, serif";
+    c.fillText(state.zodiac?.korean || "—", ix, 520, 300);
 
-    c.fillStyle = "#bda879"; c.font = "20px Georgia, serif";
-    c.fillText("AWAKENED ABILITY", ix, 625);
-    c.fillStyle = "#d8bd82"; c.font = "18px 'Noto Serif KR', Georgia, serif";
-    c.fillText(state.ability?.type || "체험용 능력", ix, 657);
-    c.fillStyle = "#f2ead6"; c.font = "600 27px 'Noto Serif KR', Georgia, serif";
-    const abilityName = state.ability?.name || "기록 대기 중";
-    c.fillText(abilityName, ix, 700, 350);
+    // Constellation seal / star-map watermark.
+    c.save();
+    c.globalAlpha = .7; c.strokeStyle = "rgba(211,190,143,.48)"; c.lineWidth = 1.5;
+    const constellation = [[690,560],[735,535],[780,568],[748,615],[700,625]];
+    c.beginPath(); constellation.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke();
+    constellation.forEach(([x,y],i)=>drawStar(c,x,y,i===2?5:3,"rgba(239,218,166,.9)"));
+    c.restore();
+    c.textAlign = "left"; c.fillStyle = "rgba(198,170,114,.78)"; c.font = "15px Georgia, serif";
+    c.fillText("RECORD STATUS", ix, 592);
+    c.fillStyle = "#e4d3aa"; c.font = "600 19px 'Noto Serif KR', Georgia, serif";
+    c.fillText("NEWLY AWAKENED", ix, 625);
 
-    c.strokeStyle = "rgba(185,157,104,.7)";
-    c.beginPath(); c.moveTo(100, 780); c.lineTo(800, 780); c.stroke();
-    c.textAlign = "left";
-    c.fillStyle = "#bda879"; c.font = "19px Georgia, serif";
-    c.fillText("ACADEMY RECORD NUMBER", 110, 850);
-    c.fillStyle = "#f2ead6"; c.font = "600 34px Georgia, serif";
-    c.fillText(state.studentNumber || "AST-000000", 110, 905);
+    // Unique ability plaque, without category/rank labels.
+    c.fillStyle = "rgba(4,10,25,.58)"; roundedRect(c, 112, 720, 696, 250, 12); c.fill();
+    c.strokeStyle = "rgba(198,170,114,.72)"; c.lineWidth = 1.5; roundedRect(c, 112, 720, 696, 250, 12); c.stroke();
+    c.strokeStyle = "rgba(198,170,114,.22)"; roundedRect(c, 122, 730, 676, 230, 8); c.stroke();
+    c.textAlign = "left"; c.fillStyle = "#c6aa72"; c.font = "17px Georgia, serif";
+    c.fillText("AWAKENED SPELL", 145, 770);
+    c.textAlign = "right"; c.fillStyle = "rgba(226,208,166,.48)"; c.font = "13px Georgia, serif";
+    c.fillText("PERSONAL STAR RECORD", 775, 770);
+    c.textAlign = "left"; c.fillStyle = "#f3e7c9";
+    c.font = "600 35px 'Noto Serif KR', Georgia, serif";
+    c.fillText(state.ability?.name || "기록 대기 중", 145, 825, 610);
+    c.fillStyle = "rgba(238,232,218,.78)"; c.font = "20px 'Noto Serif KR', Georgia, serif";
+    wrapCanvasText(c, state.ability?.description || "각성한 별빛이 이곳에 기록됩니다.", 145, 875, 610, 31, 2);
 
-    // Constellation-like decorative dots
-    c.strokeStyle = "rgba(220,198,148,.5)"; c.lineWidth = 2;
-    const points = [[650, 850], [710, 820], [770, 875], [730, 940], [650, 970]];
-    c.beginPath(); points.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke();
-    points.forEach(([x, y], i) => { c.beginPath(); c.arc(x, y, i === 2 ? 8 : 5, 0, Math.PI * 2); c.fillStyle = "#e0c68d"; c.fill(); });
+    // Footer and archive number.
+    c.strokeStyle = "rgba(198,170,114,.55)"; c.beginPath(); c.moveTo(112, 1025); c.lineTo(808, 1025); c.stroke();
+    c.textAlign = "left"; c.fillStyle = "#c6aa72"; c.font = "15px Georgia, serif";
+    c.fillText("ACADEMY RECORD NO.", 118, 1080);
+    c.fillStyle = "#f2ead6"; c.font = "600 31px Georgia, serif";
+    c.fillText(state.studentNumber || "AST-000000", 118, 1125);
+    c.textAlign = "right"; c.fillStyle = "rgba(226,208,166,.78)"; c.font = "16px Georgia, serif";
+    c.fillText("THE STARS REMEMBER YOUR NAME", 795, 1120);
+    c.textAlign = "center"; c.fillStyle = "rgba(226,208,166,.5)"; c.font = "14px Georgia, serif";
+    c.fillText("✧  ST. ASTRA ACADEMY  ✧", 460, 1182);
+    c.fillText("FAN EXPERIENCE RECORD", 460, 1204);
 
-    c.textAlign = "center";
-    c.fillStyle = "rgba(229,210,165,.8)";
-    c.font = "14px Georgia, serif";
-    c.fillText("FAN EXPERIENCE ONLY · NOT CANON", 450, 1082);
-    c.font = "22px Georgia, serif";
-    c.fillText("THE STARS REMEMBER YOUR NAME", 450, 1120);
-    c.font = "18px Georgia, serif";
-    c.fillText("✧  ST. ASTRA ACADEMY  ✧", 450, 1165);
+    // Zodiac glyph watermark in the lower-right corner.
+    c.textAlign = "center"; c.fillStyle = "rgba(198,170,114,.11)";
+    c.font = "170px Georgia, serif"; c.fillText(state.zodiac?.symbol || "✧", 750, 1180);
 
     const link = document.createElement("a");
     link.download = `ST-ASTRA-STUDENT-${(state.name || "STUDENT").replace(/[^a-z0-9가-힣_-]/gi, "-")}.png`;
